@@ -9,10 +9,15 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const ORIGIN = 'https://ivanamat.github.io'
-export const SITEMAPS = ['/sitemap-home.xml', '/macos/sitemap.xml']
+export const OWN = '/sitemap-home.xml'
+export const SITEMAPS = [OWN, '/macos/sitemap.xml']
 
 export function sitemapIndex(sitemaps = SITEMAPS, lastmod = new Date().toISOString()) {
-  const entries = sitemaps.map((p) => `<sitemap><loc>${ORIGIN}${p}</loc><lastmod>${lastmod}</lastmod></sitemap>`).join('')
+  // lastmod solo en el sitemap propio, que se genera en esta compilación. Los de otras webs cambian
+  // con sus propios despliegues: una fecha inexacta hace que Google deje de fiarse de lastmod.
+  const entries = sitemaps
+    .map((p) => `<sitemap><loc>${ORIGIN}${p}</loc>${p === OWN ? `<lastmod>${lastmod}</lastmod>` : ''}</sitemap>`)
+    .join('')
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}</sitemapindex>\n`
 }
 

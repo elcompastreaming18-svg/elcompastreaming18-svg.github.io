@@ -26,7 +26,8 @@ test('índice de sitemaps: portada y /macos/', () => {
   const xml = sitemapIndex(SITEMAPS, '2026-12-07T00:00:00Z')
   assert.match(xml, /<sitemapindex xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/)
   assert.ok(xml.includes('<loc>https://ivanamat.github.io/sitemap-home.xml</loc>'))
-  assert.ok(xml.includes('<loc>https://ivanamat.github.io/macos/sitemap.xml</loc>'))
+  assert.ok(xml.includes('<loc>https://ivanamat.github.io/sitemap-home.xml</loc><lastmod>2026-12-07T00:00:00Z</lastmod>'))
+  assert.ok(xml.includes('<sitemap><loc>https://ivanamat.github.io/macos/sitemap.xml</loc></sitemap>'))
 })
 
 test('hreflang de una página: seis idiomas y x-default', () => {
