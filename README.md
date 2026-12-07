@@ -25,6 +25,22 @@ Todas las webs del dominio (esta, `/macos/` y las futuras) comparten:
 Para añadir una web nueva bajo el dominio: usa el mismo tema y `domain.mts`, crea sus páginas en los
 seis idiomas y añade su sitemap a `SITEMAPS` en `src/scripts/sitemap-index.mjs`.
 
+## Publicaciones
+
+Cada publicación es `src/docs/<idioma>/posts/<slug>.md`, con el mismo `<slug>` en los seis idiomas y este
+frontmatter:
+
+```yaml
+title: "Título"
+description: "Entre 70 y 160 caracteres"
+date: "AAAA-MM-DD"
+image: /assets/posts/<slug>/og.png   # 1200 × 630, en src/docs/public/
+```
+
+Después del título va `<PostMeta />` (fecha y autor). El listado (`/<idioma>/posts/`), el RSS
+(`/<idioma>/feed.xml`), el sitemap y los datos estructurados (`BlogPosting`) se generan solos.
+`npm run check` exige la fecha y que la imagen exista.
+
 ## Trabajar en local
 
 ```sh

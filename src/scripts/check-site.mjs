@@ -15,7 +15,7 @@ const mdFiles = (dir) => (existsSync(dir) ? readdirSync(dir, { recursive: true }
 function frontmatter(text) {
   const m = text.match(/^---\n([\s\S]*?)\n---/)
   const get = (k) => m?.[1].match(new RegExp(`^${k}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^["']|["']$/g, '')
-  return { title: get('title'), description: get('description') }
+  return { title: get('title'), description: get('description'), date: get('date'), image: get('image') }
 }
 
 export function checkSite(root) {
@@ -32,6 +32,11 @@ export function checkSite(root) {
       if (!title) errors.push(`docs/${l}/${page}: falta el título`)
       const n = [...(description ?? '')].length
       if (n < 70 || n > 160) errors.push(`docs/${l}/${page}: la descripción tiene ${n} caracteres (entre 70 y 160)`)
+      if (/^posts\/(?!index\.md$)/.test(page)) {
+        const fm = frontmatter(readFileSync(join(docs, l, page), 'utf8'))
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(fm.date ?? '')) errors.push(`docs/${l}/${page}: falta la fecha (date: "AAAA-MM-DD")`)
+        if (fm.image && !existsSync(join(docs, 'public', fm.image))) errors.push(`docs/${l}/${page}: no existe la imagen ${fm.image}`)
+      }
     }
   }
   if (!SITEMAPS.includes('/macos/sitemap.xml')) errors.push('el índice de sitemaps no incluye /macos/sitemap.xml')

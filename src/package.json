@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "docs:dev": "vitepress dev",
-    "docs:build": "vitepress build && node scripts/sitemap-index.mjs",
+    "docs:build": "vitepress build && node scripts/sitemap-index.mjs && node scripts/feeds.mjs",
     "docs:preview": "vitepress preview",
     "test": "node --test scripts/test/",
     "check": "node scripts/check-site.mjs"

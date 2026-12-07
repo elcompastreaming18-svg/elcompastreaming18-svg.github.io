@@ -32,7 +32,9 @@ features:
     details: "Projets publics et versions des apps."
     link: https://github.com/ivanamat
     linkText: "Aller sur GitHub"
-  - icon: 🌍
-    title: "En six langues"
-    details: "Espagnol, anglais, français, allemand, portugais du Brésil et chinois simplifié, sur toutes les pages."
+  - icon: 📝
+    title: "Publications"
+    details: "Actualités des apps et notes de développement, en six langues."
+    link: /fr/posts/
+    linkText: "Lire les publications"
 ---

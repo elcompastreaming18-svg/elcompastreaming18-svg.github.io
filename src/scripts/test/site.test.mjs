@@ -1,12 +1,15 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { cpSync, mkdtempSync, rmSync } from 'node:fs'
+import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { checkSite } from '../check-site.mjs'
 import { sitemapIndex, SITEMAPS } from '../sitemap-index.mjs'
 import { alternates, splitLang } from '../../.vitepress/seo.mts'
 import { LANG_CODES, languageRedirectScript } from '../../.vitepress/domain.mts'
+import { loadPosts } from '../../.vitepress/posts.mts'
+import { feed } from '../feeds.mjs'
+import { writeFileSync } from 'node:fs'
 
 const root = resolve(import.meta.dirname, '../..')
 const docs = join(root, 'docs')
@@ -42,4 +45,29 @@ test('redirección de la raíz: los seis idiomas y el inglés por defecto', () =
   const s = languageRedirectScript()
   for (const l of LANG_CODES) assert.ok(s.includes(`"${l}"`))
   assert.ok(s.includes("'en'"))
+})
+
+test('publicaciones: mismas en los seis idiomas, con fecha', () => {
+  const slugs = LANG_CODES.map((l) => loadPosts(docs, l).map((p) => `${p.slug}@${p.date}`).join(','))
+  assert.ok(slugs[0].length > 0)
+  assert.equal(new Set(slugs).size, 1)
+})
+
+test('publicación sin fecha: se indica', () => {
+  const copy = mkdtempSync(join(tmpdir(), 'site-'))
+  cpSync(docs, join(copy, 'docs'), { recursive: true })
+  for (const l of LANG_CODES) {
+    const f = join(copy, 'docs', l, 'posts/file-transfer-0-2-0.md')
+    writeFileSync(f, readFileSync(f, 'utf8').replace(/^date: .*$/m, ''))
+  }
+  assert.ok(checkSite(copy).some((e) => e.includes('falta la fecha')))
+})
+
+test('RSS: canal del idioma, entrada con enlace, fecha e imagen', () => {
+  const xml = feed('de', loadPosts(docs, 'de'))
+  assert.match(xml, /<language>de-DE<\/language>/)
+  assert.ok(xml.includes('<atom:link href="https://ivanamat.github.io/de/feed.xml" rel="self"'))
+  assert.ok(xml.includes('<link>https://ivanamat.github.io/de/posts/file-transfer-0-2-0</link>'))
+  assert.match(xml, /<pubDate>Mon, 07 Dec 2026 09:00:00 GMT<\/pubDate>/)
+  assert.match(xml, /<enclosure url="https:\/\/ivanamat\.github\.io\/assets\/posts\/file-transfer-0-2-0\/og\.png" type="image\/png" length="[1-9]\d*"\/>/)
 })

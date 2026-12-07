@@ -32,7 +32,9 @@ features:
     details: "公开项目和应用的发布版本。"
     link: https://github.com/ivanamat
     linkText: "前往 GitHub"
-  - icon: 🌍
-    title: "六种语言"
-    details: "每个页面都提供西班牙语、英语、法语、德语、巴西葡萄牙语和简体中文。"
+  - icon: 📝
+    title: "文章"
+    details: "应用动态与开发笔记，提供六种语言。"
+    link: /zh/posts/
+    linkText: "阅读文章"
 ---

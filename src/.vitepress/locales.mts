@@ -1,6 +1,7 @@
 // Textos de la interfaz por idioma (mismos idiomas y textos que el hub; ver domain.mts).
 import type { DefaultTheme, LocaleConfig } from 'vitepress'
 import { LANGUAGES, NAV_TEXT, ORIGIN, SITES, type LangCode } from './domain.mts'
+import { POSTS_TEXT } from './seo.mts'
 
 export interface LocaleUI {
   label: string
@@ -279,7 +280,8 @@ export function buildLocales(): LocaleConfig<DefaultTheme.Config> {
           themeConfig: {
             // Cabecera común del dominio: la portada y cada web, en el mismo idioma.
             nav: [
-              { text: NAV_TEXT[code].home, link: `/${code}/`, activeMatch: `^/${code}/` },
+              { text: NAV_TEXT[code].home, link: `/${code}/`, activeMatch: `^/${code}/$` },
+              { text: POSTS_TEXT[code].posts, link: `/${code}/posts/`, activeMatch: `^/${code}/posts/` },
               { text: NAV_TEXT[code].macos, link: `${ORIGIN}${SITES.macos}${code}/`, target: '_self', rel: '' },
             ],
             footer: {

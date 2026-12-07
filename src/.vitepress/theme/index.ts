@@ -2,6 +2,8 @@ import DefaultTheme from 'vitepress/theme-without-fonts'
 import { inBrowser, useData, type Theme } from 'vitepress'
 import { h, watchEffect } from 'vue'
 import ConsentBanner from './components/ConsentBanner.vue'
+import PostList from './components/PostList.vue'
+import PostMeta from './components/PostMeta.vue'
 import { languageCodes } from './strings'
 import './custom.css'
 
@@ -26,7 +28,9 @@ export default {
       }
     })
   },
-  enhanceApp({ router }) {
+  enhanceApp({ app, router }) {
+    app.component('PostList', PostList)
+    app.component('PostMeta', PostMeta)
     if (inBrowser) {
       const previous = router.onAfterRouteChange
       router.onAfterRouteChange = async (to) => {

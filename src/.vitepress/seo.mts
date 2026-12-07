@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import type { HeadConfig } from 'vitepress'
 import { LANGUAGES, ORIGIN, SITES, type LangCode } from './domain.mts'
+import { isPostPath } from './posts.mts'
 
 export const siteUrl = `${ORIGIN}/`
 export const person = {
@@ -38,13 +39,32 @@ export function alternates(rel: string, srcDir: string) {
 
 const ld = (data: object): HeadConfig => ['script', { type: 'application/ld+json' }, JSON.stringify(data)]
 
-export function seoHead(page: { relativePath: string; title: string; description: string; noindex?: boolean }, srcDir: string): HeadConfig[] {
+/** Textos de las migas y del feed por idioma. */
+export const POSTS_TEXT: Record<LangCode, { posts: string; feed: string }> = {
+  es: { posts: 'Publicaciones', feed: 'Publicaciones de Iván Amat' },
+  en: { posts: 'Posts', feed: 'Posts by Iván Amat' },
+  fr: { posts: 'Publications', feed: 'Publications d’Iván Amat' },
+  de: { posts: 'Beiträge', feed: 'Beiträge von Iván Amat' },
+  pt: { posts: 'Publicações', feed: 'Publicações de Iván Amat' },
+  zh: { posts: '文章', feed: 'Iván Amat 的文章' },
+}
+
+const isoDate = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d ?? '').slice(0, 10))
+
+export function seoHead(
+  page: { relativePath: string; title: string; description: string; noindex?: boolean; frontmatter?: Record<string, any> },
+  srcDir: string,
+): HeadConfig[] {
   const path = pagePath(page.relativePath)
   const url = `${siteUrl}${path}`
   const [lang, rest] = splitLang(path)
-  const image = `${siteUrl}assets/brand/social/og-image.png`
+  const fm = page.frontmatter ?? {}
+  const article = isPostPath(page.relativePath) && !page.noindex
+  const image = fm.image ? `${ORIGIN}${fm.image}` : `${siteUrl}assets/brand/social/og-image.png`
   const head: HeadConfig[] = [
     ['link', { rel: 'canonical', href: url }],
+    ['meta', { property: 'og:type', content: article ? 'article' : 'website' }],
+    ['meta', { property: 'og:image', content: image }],
     ['meta', { property: 'og:title', content: page.title }],
     ['meta', { property: 'og:url', content: url }],
     ['meta', { name: 'twitter:title', content: page.title }],
@@ -59,6 +79,9 @@ export function seoHead(page: { relativePath: string; title: string; description
     head.push(['meta', { property: 'og:locale', content: byCode[lang].og }])
     for (const l of LANGUAGES.filter((x) => x.code !== lang)) head.push(['meta', { property: 'og:locale:alternate', content: l.og }])
   }
+  if (lang) {
+    head.push(['link', { rel: 'alternate', type: 'application/rss+xml', title: POSTS_TEXT[lang].feed, href: `${siteUrl}${lang}/feed.xml` }])
+  }
   if (page.noindex) {
     head.push(['meta', { name: 'robots', content: 'noindex' }])
     return head
@@ -70,6 +93,24 @@ export function seoHead(page: { relativePath: string; title: string; description
       hasPart: { '@type': 'WebSite', name: 'macOS apps · Iván Amat', url: `${ORIGIN}${SITES.macos}${lang}/` },
     }))
     head.push(ld({ '@context': 'https://schema.org', ...person }))
+  }
+  if (article && lang) {
+    const date = isoDate(fm.date)
+    head.push(['meta', { property: 'article:published_time', content: date }])
+    head.push(['meta', { property: 'article:author', content: siteUrl }])
+    head.push(ld({
+      '@context': 'https://schema.org', '@type': 'BlogPosting', headline: page.title, description: page.description,
+      datePublished: date, dateModified: isoDate(fm.updated ?? fm.date), inLanguage: byCode[lang].hreflang,
+      image, url, mainEntityOfPage: url, author: person, publisher: person,
+    }))
+    head.push(ld({
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Iván Amat', item: `${siteUrl}${lang}/` },
+        { '@type': 'ListItem', position: 2, name: POSTS_TEXT[lang].posts, item: `${siteUrl}${lang}/posts/` },
+        { '@type': 'ListItem', position: 3, name: page.title, item: url },
+      ],
+    }))
   }
   return head
 }

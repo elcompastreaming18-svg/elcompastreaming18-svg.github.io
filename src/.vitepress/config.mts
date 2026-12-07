@@ -27,9 +27,7 @@ export default defineConfig({
     ['link', { rel: 'manifest', href: '/site.webmanifest' }],
     ['meta', { name: 'theme-color', content: '#C63F55' }],
     ['meta', { name: 'author', content: 'Iván Amat' }],
-    ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'Iván Amat' }],
-    ['meta', { property: 'og:image', content: `${siteUrl}assets/brand/social/og-image.png` }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
@@ -37,7 +35,7 @@ export default defineConfig({
   transformPageData(pageData, { siteConfig }) {
     pageData.frontmatter.head ??= []
     pageData.frontmatter.head.push(
-      ...seoHead({ relativePath: pageData.relativePath, title: pageData.title, description: pageData.description, noindex: pageData.isNotFound }, siteConfig.srcDir),
+      ...seoHead({ relativePath: pageData.relativePath, title: pageData.title, description: pageData.description, noindex: pageData.isNotFound, frontmatter: pageData.frontmatter }, siteConfig.srcDir),
     )
   },
   transformHead({ pageData }) {
