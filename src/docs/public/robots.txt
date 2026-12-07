@@ -1,5 +1,5 @@
+# Todo el dominio ivanamat.github.io (portada, /macos/ y futuras webs).
 User-agent: *
 Allow: /
 
 Sitemap: https://ivanamat.github.io/sitemap.xml
-Sitemap: https://ivanamat.github.io/macos/sitemap.xml

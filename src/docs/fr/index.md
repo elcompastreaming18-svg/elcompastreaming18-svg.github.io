@@ -1,0 +1,38 @@
+---
+layout: home
+title: "Iván Amat · Logiciels pour macOS"
+titleTemplate: false
+description: "Iván Amat développe des apps natives pour macOS et les partage : téléchargements officiels, installation pas à pas et guides d’utilisation en six langues."
+hero:
+  name: Iván Amat
+  text: "Je développe des logiciels et je les partage"
+  tagline: "Des apps natives pour macOS, sobres et pensées pour le quotidien, avec téléchargement direct, installation pas à pas et guide d’utilisation dans votre langue."
+  image:
+    src: /assets/brand/png/logo-512.png
+    alt: AMAT
+  actions:
+    - theme: brand
+      text: "Voir les apps pour macOS"
+      link: https://ivanamat.github.io/macos/fr/
+      target: _self
+      rel: ''
+    - theme: alt
+      text: GitHub
+      link: https://github.com/ivanamat
+features:
+  - icon: 💻
+    title: "Apps pour macOS"
+    details: "Catalogue, téléchargements officiels avec leur SHA-256, installation et guides d’utilisation."
+    link: https://ivanamat.github.io/macos/fr/
+    linkText: "Voir les apps"
+    target: _self
+    rel: ''
+  - icon: 🐙
+    title: "Code sur GitHub"
+    details: "Projets publics et versions des apps."
+    link: https://github.com/ivanamat
+    linkText: "Aller sur GitHub"
+  - icon: 🌍
+    title: "En six langues"
+    details: "Espagnol, anglais, français, allemand, portugais du Brésil et chinois simplifié, sur toutes les pages."
+---
