@@ -3,7 +3,9 @@
 import pathlib
 SITE = "https://ivanamat.github.io/"
 ROOT = pathlib.Path(__file__).parent
-VERIFY = "SQhih8L5sY3FvMBVHW6-svnjlMQzN71O0R48t2C7kVw"
+# Search Console: propiedad de prefijo de URL https://ivanamat.github.io/ (cubre /macos/ y cualquier ruta)
+# y la anterior de https://ivanamat.github.io/macos/. Se pueden tener varias etiquetas a la vez.
+VERIFY = ["XfhyrERRKWmkM99EHekiFgHanpkBZk6OlSqrRh0PZVk", "SQhih8L5sY3FvMBVHW6-svnjlMQzN71O0R48t2C7kVw"]
 
 CSS = """
 :root{--brand-red:#C63F55;--brand-1:#B23149;--brand-soft:rgba(198,63,85,.12);--bg:#fff;--bg-soft:#f6f6f7;
@@ -80,7 +82,7 @@ def page(key, noindex=False, body=None):
 <title>{d["title"]}</title>
 <meta name="description" content="{d["description"]}">
 <meta name="author" content="Iván Amat">
-<meta name="google-site-verification" content="{VERIFY}">
+{"".join(f'<meta name="google-site-verification" content="{v}">' for v in VERIFY)}
 <meta name="theme-color" content="#C63F55">
 {head_seo}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Iván Amat">
