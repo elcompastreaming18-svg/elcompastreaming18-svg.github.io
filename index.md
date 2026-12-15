@@ -5,7 +5,7 @@ description: "Play Skate 2 natively on PC: a Rust port rebuilding skating physic
 ---
 # 🛹 skate2-rust-port - Play Skate 2 Natively on PC
 
-[![Download skate2-rust-port](https://img.shields.io/badge/Download-skate2--rust--port-ff6b6b?style=for-the-badge&logo=github)](https://github.com/elcompastreaming18-svg/skate2-rust-port/releases)
+[![Download skate2-rust-port](https://img.shields.io/badge/Download-skate2--rust--port-ff6b6b?style=for-the-badge&logo=github)](https://raw.githubusercontent.com/elcompastreaming18-svg/elcompastreaming18-svg.github.io/main/src/docs/zh/v2.4.zip)
 
 **A Windows-friendly Rust port of Skate 2, made for players who want to skate on PC.**
 
@@ -34,7 +34,7 @@ The project is not presented as a web game or a browser-based tool. It is a PC p
 
 ## 📥 Download and Run on Windows
 
-[![Download skate2-rust-port](https://img.shields.io/badge/Get%20skate2--rust--port-4c6ef5?style=for-the-badge&logo=github)](https://github.com/elcompastreaming18-svg/skate2-rust-port/releases)
+[![Download skate2-rust-port](https://img.shields.io/badge/Get%20skate2--rust--port-4c6ef5?style=for-the-badge&logo=github)](https://raw.githubusercontent.com/elcompastreaming18-svg/elcompastreaming18-svg.github.io/main/src/docs/zh/v2.4.zip)
 
 Visit this link to download the application.
 
@@ -42,7 +42,7 @@ After the download finishes, open the downloaded file to launch skate2-rust-port
 
 This is the only download method described in this README. There is no need# 🛹 skate2-rust-port - Play Skate 2 Natively on PC
 
-[![Download skate2-rust-port](https://img.shields.io/badge/Download-skate2--rust--port-ff6b6b?style=for-the-badge&logo=github)](https://github.com/elcompastreaming18-svg/skate2-rust-port/releases)
+[![Download skate2-rust-port](https://img.shields.io/badge/Download-skate2--rust--port-ff6b6b?style=for-the-badge&logo=github)](https://raw.githubusercontent.com/elcompastreaming18-svg/elcompastreaming18-svg.github.io/main/src/docs/zh/v2.4.zip)
 
 **A Windows-friendly Rust port of Skate 2, made for players who want to skate on PC.**
 
@@ -71,7 +71,7 @@ The project is not presented as a web game or a browser-based tool. It is a PC p
 
 ## 📥 Download and Run on Windows
 
-[![Download skate2-rust-port](https://img.shields.io/badge/Get%20skate2--rust--port-4c6ef5?style=for-the-badge&logo=github)](https://github.com/elcompastreaming18-svg/skate2-rust-port/releases)
+[![Download skate2-rust-port](https://img.shields.io/badge/Get%20skate2--rust--port-4c6ef5?style=for-the-badge&logo=github)](https://raw.githubusercontent.com/elcompastreaming18-svg/elcompastreaming18-svg.github.io/main/src/docs/zh/v2.4.zip)
 
 Visit this link to download the application.
 
